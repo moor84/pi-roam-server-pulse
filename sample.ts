@@ -5,7 +5,7 @@ import {
   writeFileSync,
   renameSync,
 } from "node:fs";
-import { homedir, uptime, loadavg, availableParallelism } from "node:os";
+import { homedir, hostname, release, type, uptime, loadavg, availableParallelism } from "node:os";
 import type { Point, Snapshot } from "./contract.ts";
 const read = (path: string) => readFileSync(path, "utf8");
 const round = (x: number) => Math.round(x * 10) / 10;
@@ -38,7 +38,21 @@ function counters() {
     at: performance.now(),
   };
 }
+function osDescription() {
+  for (const path of ["/etc/os-release", "/usr/lib/os-release"]) {
+    try {
+      const name = read(path).match(/^PRETTY_NAME=(.*)$/m)?.[1]
+        .trim().replace(/^(['"])(.*)\1$/, "$2");
+      if (name) return name;
+    } catch {
+      // Minimal Linux installations may lack os-release.
+    }
+  }
+  return `${type()} ${release()}`;
+}
+
 export function sampler() {
+  const server = `${hostname()} · ${osDescription()}`;
   let last = counters(),
     saved = true,
     fast: Point[] = [],
@@ -105,6 +119,7 @@ export function sampler() {
     bucket.push(now);
     return {
       now,
+      server,
       ram: m.MemTotal,
       swap: m.SwapTotal,
       disk,

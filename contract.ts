@@ -19,6 +19,7 @@ export type Point = {
 };
 export type Snapshot = {
   now: Point;
+  server: string;
   ram: number;
   swap: number;
   disk: number;

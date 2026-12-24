@@ -82,6 +82,9 @@
 .body {
   padding: 22px;
 }
+.panel header small {
+  overflow-wrap: anywhere;
+}
 .panel header,
 .line,
 .bar,

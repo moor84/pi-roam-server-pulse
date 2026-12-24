@@ -250,7 +250,7 @@ function Dashboard({
           <div>
             <h2>Server Pulse</h2>
             <small>
-              {stale ? "Updates paused" : "Pi Roam · AWS Lightsail"} ·{" "}
+              {stale ? "Updates paused" : (data.server || "Pi Roam")} ·{" "}
               {new Date(n.t).toLocaleTimeString()}
             </small>
           </div>
