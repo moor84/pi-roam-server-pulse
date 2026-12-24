@@ -2,6 +2,12 @@
 
 A private, read-only host monitor below the Pi Roam composer. Select the ticker for CPU, memory, swap, root filesystem and network charts. Only the Pi owner can open or subscribe to this feed. No external API or credentials.
 
+![Server Pulse showing CPU usage and a green health indicator beside the device icon in Pi Roam](docs/images/ticker.png)
+
+Click the ticker to open the dashboard. Select a metric name to pin it to the composer.
+
+<img src="docs/images/dashboard.png" width="678" alt="Server Pulse dashboard showing Pi Roam health and 15 minutes of CPU, RAM, disk, swap and network activity" />
+
 ## Install
 
 For Pi Roam 1.11 on Linux, run on the server:
