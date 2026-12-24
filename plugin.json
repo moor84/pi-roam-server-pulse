@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "local.server-pulse",
+  "version": "1.1.0",
+  "title": "Server Pulse",
+  "description": "Owner-only Linux host ticker and Pi Roam health in the composer footer, with 24 hours of local resource history.",
+  "requires": ["pi.transcript"]
+}
